@@ -42,4 +42,8 @@ jobs:
         run: |
          kubectl apply -f Deployment.yaml
 
+<<<<<<< HEAD
     
+=======
+    
+>>>>>>> 1ac3997 (updated github actions)
