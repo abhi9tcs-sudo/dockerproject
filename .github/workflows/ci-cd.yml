@@ -44,9 +44,3 @@ jobs:
       - name: Deploy service
         run: |
          kubectl apply -f Service.yaml
-
-<<<<<<< HEAD
-    
-=======
-    
->>>>>>> 1ac3997 (updated github actions)
