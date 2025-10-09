@@ -41,6 +41,3 @@ jobs:
       - name: Deploy springboot image
         run: |
          kubectl apply -f Deployment.yaml
-      - name: Deploy service
-        run: |
-         kubectl apply -f Service.yaml
