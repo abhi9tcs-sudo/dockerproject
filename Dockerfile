@@ -1,5 +1,5 @@
 # build stage
-FROM maven:3.9.2-openjdk-17-slim AS build
+FROM maven:3.9.2-openjdk-21-slim AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn -B -DskipTests package
 
 # runtime stage
-FROM eclipse-temurin:17-jre-jammy
+FROM eclipse-temurin:21-jre-jammy
 ARG JAR_FILE=/app/target/*.jar
 # create non-root user
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
