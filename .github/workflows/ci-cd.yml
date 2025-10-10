@@ -27,8 +27,8 @@ jobs:
       - name: login to dockerhub
         uses: docker/login-action@v1
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username: Arudra20
+          password: Nov20@2000
       
       - name: Build docker image
         run: |
