@@ -1,30 +1,20 @@
-# ---------- BUILD STAGE ----------
-FROM maven:3.9.2-openjdk-17-slim AS build
-
+# build stage
+FROM maven:3.9.2 AS build
 WORKDIR /app
-
-# Copy pom.xml first to cache dependencies
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
-
-# Copy source code and build jar
 COPY src ./src
-RUN mvn clean package -DskipTests -B
+# download dependencies and build
+RUN mvn -B -DskipTests package
 
-# ---------- RUNTIME STAGE ----------
+# runtime stage
 FROM eclipse-temurin:17-jre-jammy
-
-# Create non-root user
+ARG JAR_FILE=/app/target/*.jar
+# create non-root user
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
-
 WORKDIR /opt/app
-
-# Copy jar from build stage
+# copy jar from build
 COPY --from=build /app/target/*.jar app.jar
-
-# Use non-root user
-USER nobody
-
+# use non-root user
+USER appuser
 EXPOSE 8080
-
-ENTRYPOINT ["java", "-jar", "/opt/app/app.jar", "--server.port=8080"]
+ENTRYPOINT ["java","-jar","/opt/app/app.jar","--server.port=8080"]
