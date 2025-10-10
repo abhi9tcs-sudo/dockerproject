@@ -1,5 +1,5 @@
 # ---------- BUILD STAGE ----------
-FROM maven:3.9.2-eclipse-temurin-17-slim AS build
+FROM maven:3.9.2-openjdk-17-slim AS build
 
 WORKDIR /app
 
@@ -23,7 +23,7 @@ WORKDIR /opt/app
 COPY --from=build /app/target/*.jar app.jar
 
 # Use non-root user
-USER appuser
+USER nobody
 
 EXPOSE 8080
 
