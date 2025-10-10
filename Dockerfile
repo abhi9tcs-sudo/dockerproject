@@ -16,5 +16,5 @@ WORKDIR /opt/app
 COPY --from=build /app/target/*.jar app.jar
 # use non-root user
 USER appuser
-EXPOSE 8084
+EXPOSE 8080
 ENTRYPOINT ["java","-jar","/opt/app/app.jar","--server.port=8080"]
