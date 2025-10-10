@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: springboot
-        image: arudra20/springboot-demo:latest
+        image: arudra20/springboot:v1
         ports:
         - containerPort: 8084
         readinessProbe:
@@ -33,10 +33,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: springboot-demo-service
+  name: springboot-service
 spec:
   selector:
-    app: springboot-demo
+    app: springboot
   ports:
     - protocol: TCP
       port: 80
